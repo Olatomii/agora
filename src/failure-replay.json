@@ -1,0 +1,158 @@
+{
+  "scenario": "Simulated rate limit at the start of rebuttal",
+  "failed": {
+    "input": {
+      "topic": "Should the workweek be four days?",
+      "positionA": "A four-day default is worth testing.",
+      "positionB": "Let teams choose the schedule that fits their work.",
+      "firstSpeaker": "A",
+      "factCheck": false,
+      "requestId": "failure-example"
+    },
+    "models": {
+      "A": "fixture-a",
+      "B": "fixture-b",
+      "judge": "fixture-judge"
+    },
+    "status": "failed",
+    "stage": "Run paused after an error",
+    "turns": [
+      {
+        "id": "A1",
+        "round": 0,
+        "side": "A",
+        "text": "Pilot a four-day schedule with the same pay and measure whether deadlines and service levels hold.",
+        "model": "fixture-a",
+        "responseId": "fixture-response-1",
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      {
+        "id": "B1",
+        "round": 0,
+        "side": "B",
+        "text": "Coverage matters. A universal default may fit office teams better than services that need staff every weekday.",
+        "model": "fixture-b",
+        "responseId": "fixture-response-2",
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    ],
+    "evidence": null,
+    "judgment": null,
+    "outcome": null,
+    "error": "Simulated provider rate limit.",
+    "calls": 3,
+    "inputTokens": 0,
+    "outputTokens": 0
+  },
+  "retried": {
+    "input": {
+      "topic": "Should the workweek be four days?",
+      "positionA": "A four-day default is worth testing.",
+      "positionB": "Let teams choose the schedule that fits their work.",
+      "firstSpeaker": "A",
+      "factCheck": false,
+      "requestId": "manual-retry-example"
+    },
+    "models": {
+      "A": "fixture-a",
+      "B": "fixture-b",
+      "judge": "fixture-judge"
+    },
+    "status": "completed",
+    "stage": "Debate and assessment complete",
+    "turns": [
+      {
+        "id": "A1",
+        "round": 0,
+        "side": "A",
+        "text": "Pilot a four-day schedule with the same pay and measure whether deadlines and service levels hold.",
+        "model": "fixture-a",
+        "responseId": "fixture-response-1",
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      {
+        "id": "B1",
+        "round": 0,
+        "side": "B",
+        "text": "Coverage matters. A universal default may fit office teams better than services that need staff every weekday.",
+        "model": "fixture-b",
+        "responseId": "fixture-response-2",
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      {
+        "id": "A2",
+        "round": 1,
+        "side": "A",
+        "text": "Stagger days off during the pilot so the team can measure coverage rather than assume it will suffer.",
+        "model": "fixture-a",
+        "responseId": "fixture-response-3",
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      {
+        "id": "B2",
+        "round": 1,
+        "side": "B",
+        "text": "Opt-in teams can test staggered schedules, but they should record the handover work that shifts onto other teams.",
+        "model": "fixture-b",
+        "responseId": "fixture-response-4",
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      {
+        "id": "A3",
+        "round": 2,
+        "side": "A",
+        "text": "Compare output, escalations, and employee feedback before deciding whether to expand the pilot.",
+        "model": "fixture-a",
+        "responseId": "fixture-response-5",
+        "inputTokens": 0,
+        "outputTokens": 0
+      },
+      {
+        "id": "B3",
+        "round": 2,
+        "side": "B",
+        "text": "Good pilot results support expansion for similar teams, not a default for every role.",
+        "model": "fixture-b",
+        "responseId": "fixture-response-6",
+        "inputTokens": 0,
+        "outputTokens": 0
+      }
+    ],
+    "evidence": null,
+    "judgment": {
+      "A": {
+        "evidence": 6,
+        "rebuttal": 8,
+        "consistency": 8,
+        "explanation": "Responded to coverage concerns with a measurable pilot."
+      },
+      "B": {
+        "evidence": 6,
+        "rebuttal": 8,
+        "consistency": 8,
+        "explanation": "Distinguished role differences and proposed measuring handovers."
+      },
+      "confidence": "medium",
+      "explanation": "Both sides proposed measurable tradeoffs and acknowledged limits.",
+      "keyTurns": [
+        "A2",
+        "B2"
+      ],
+      "limitations": [
+        "Fixture content only; no sources were fetched."
+      ],
+      "claims": []
+    },
+    "outcome": "draw",
+    "error": null,
+    "calls": 7,
+    "inputTokens": 0,
+    "outputTokens": 0
+  }
+}
