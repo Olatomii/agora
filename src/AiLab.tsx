@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type Dispatch, type ReactNode } from 'reac
 import { ArrowRight, Bot, Check, ChevronDown, CircleAlert, Download, FlaskConical, KeyRound, LoaderCircle, Play, RefreshCw, Scale, Square, Wifi } from 'lucide-react';
 import { Modal } from './ui';
 import { Watch } from './MatchViews';
+import { FailureReplay } from './FailureReplay';
 import type { Action, State } from './model';
 import { total, type Citation, type LabConfig, type LabInput, type LabRun, type Side } from './labTypes';
 
@@ -34,8 +35,8 @@ function CitedText({ text, citations }: { text: string; citations: Citation[] })
   }); chunks.push(text.slice(cursor)); return <p className="evidence-text">{chunks}</p>;
 }
 export function WatchHub({ state, dispatch }: { state: State; dispatch: Dispatch<Action> }) {
-  const [samples, setSamples] = useState(STATIC_PREVIEW);
-  return <><div className="watch-mode"><button className={!samples ? 'active' : ''} aria-pressed={!samples} onClick={() => setSamples(false)}><FlaskConical size={16}/> {STATIC_PREVIEW ? 'AI setup preview' : 'Live AI setup'}</button><button className={samples ? 'active' : ''} aria-pressed={samples} onClick={() => setSamples(true)}>Sample debate archive</button></div><div hidden={samples}><AiLab/></div>{samples && <Watch state={state} dispatch={dispatch}/>}</>;
+  const [mode, setMode] = useState<'setup' | 'archive' | 'replay'>(STATIC_PREVIEW ? 'archive' : 'setup');
+  return <><div className="watch-mode"><button className={mode === 'setup' ? 'active' : ''} aria-pressed={mode === 'setup'} onClick={() => setMode('setup')}><FlaskConical size={16}/> {STATIC_PREVIEW ? 'Local AI setup preview' : 'Live AI setup'}</button><button className={mode === 'archive' ? 'active' : ''} aria-pressed={mode === 'archive'} onClick={() => setMode('archive')}>Sample debate archive</button><button className={mode === 'replay' ? 'active' : ''} aria-pressed={mode === 'replay'} onClick={() => setMode('replay')}>Provider failure replay</button></div><div hidden={mode !== 'setup'}><AiLab/></div>{mode === 'archive' && <Watch state={state} dispatch={dispatch}/>} {mode === 'replay' && <FailureReplay/>}</>;
 }
 function AiLab() {
   const [config, setConfig] = useState<LabConfig | null>(null); const [connectionError, setConnectionError] = useState('');

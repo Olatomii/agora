@@ -3105,3 +3105,34 @@ dialog label[for="practice-question"], dialog label[for="practice-position"] { m
     scroll-behavior: auto !important;
   }
 }
+
+.discussion-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+.discussion-actions button { justify-content: center; }
+.practice-entry-note {
+  margin: -24px 0 24px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.watch-mode { flex-wrap: wrap; }
+.failure-replay { display: grid; gap: 20px; }
+.failure-replay .lab-run { margin: 0; }
+.failure-replay ol { padding-inline-start: 22px; margin-block: 0; }
+.failure-replay li + li { margin-top: 8px; }
+.failure-replay .replay-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.failure-replay .replay-actions button:disabled { opacity: .55; cursor: default; }
+
+@media (max-width: 800px) {
+  .discussion-actions {
+    align-items: flex-start;
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 18px;
+  }
+  .practice-entry-note { margin-top: -12px; }
+}
